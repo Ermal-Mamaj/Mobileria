@@ -1,4 +1,3 @@
-import { isOnSale } from '../lib/price.js';
 
 // Formatted by hand rather than with toLocaleString: browsers ship
 // different (or no) Albanian locale data, which turned "1 250,00 €" into
@@ -34,14 +33,6 @@ export function formatTime(value) {
 
 export function saleTotal(sale) {
   return Math.max(Number(sale.subtotal ?? 0) - Number(sale.discount ?? 0), 0);
-}
-
-// The price a catalog product sells for right now: its sale price while a
-// real discount is set, otherwise the regular price.
-export function catalogPrice(product) {
-  if (!product) return 0;
-  if (isOnSale(product)) return Number(product.sale_price);
-  return product.price == null ? 0 : Number(product.price);
 }
 
 // Lowercase without Albanian diacritics, so typing "komode" finds "Komodë".

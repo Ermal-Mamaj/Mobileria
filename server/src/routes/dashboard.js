@@ -13,7 +13,6 @@ router.get('/', requireAdmin, asyncHandler(async (req, res) => {
     SELECT
       (SELECT COUNT(*)::int FROM products) AS total_products,
       (SELECT COUNT(*)::int FROM categories) AS total_categories,
-      (SELECT COUNT(*)::int FROM products WHERE sale_price IS NOT NULL AND sale_price < price) AS on_sale,
       (SELECT COUNT(*)::int FROM products WHERE stock_count <= 0) AS out_of_stock,
       (SELECT COUNT(*)::int FROM products WHERE stock_count > 0 AND stock_count <= 3) AS low_stock,
       (SELECT COUNT(*)::int FROM contact_messages WHERE is_read = FALSE) AS unread_messages,

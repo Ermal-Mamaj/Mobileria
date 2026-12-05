@@ -55,7 +55,7 @@ export default function ContactPage() {
       {/* The showroom photo from Rreth Nesh; the Home photo until one is set. */}
       <PageBanner
         title="Na Kontaktoni"
-        text="Do të gëzoheshim t'ju dëgjonim — për një pyetje, një çmim, apo një mobilie me porosi."
+        text="Do të gëzoheshim t'ju dëgjonim — për një pyetje apo një mobilie me porosi."
         image={about.hero_image_url || home.hero_image_url}
       />
       <section className="band-latte contact-band">

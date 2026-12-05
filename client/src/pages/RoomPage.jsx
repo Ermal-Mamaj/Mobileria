@@ -3,7 +3,6 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import NavHeader from '../components/NavHeader.jsx';
 import Footer from '../components/Footer.jsx';
 import ImageSlot from '../components/ImageSlot.jsx';
-import PriceTag from '../components/PriceTag.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Icon from '../components/Icon.jsx';
 import { useApiGet, usePageTitle } from '../lib/hooks.js';
@@ -252,7 +251,6 @@ export default function RoomPage() {
               <p className="room-modal__room">{category?.name}</p>
               <h2 className="room-modal__name" id="room-modal-title">{selected.name}</h2>
               {selected.material && <p className="room-modal__material">{selected.material}</p>}
-              <PriceTag product={selected} className="room-modal__price" />
               <p className="room-modal__description">
                 Shumë mobilie i ofrojmë edhe me porosi, në përmasa e ngjyra të ndryshme — vizitoni sallonin tonë për ta parë nga afër.
               </p>

@@ -23,6 +23,14 @@ function duplicateNameError(name) {
 // Products come back with their extra photos already attached, so opening a
 // product doesn't cost a second round trip just to see the other angles. The
 // cover shot stays in products.image_url; `images` is everything beyond it.
+// Prices are no longer part of the catalog: the price columns stay in the
+// database (so nothing is lost if prices ever come back) but are never sent
+// to the site or the CMS.
+function withoutPrices(row) {
+  const { price, sale_price, ...rest } = row;
+  return rest;
+}
+
 const SELECT_PRODUCTS = `
   SELECT p.*, c.slug AS category_slug, c.name AS category_name,
     COALESCE(
@@ -38,7 +46,7 @@ const SELECT_PRODUCTS = `
 `;
 
 router.get('/', asyncHandler(async (req, res) => {
-  const { category, featured, sale } = req.query;
+  const { category, featured } = req.query;
 
   // Filters are composed as bound parameters — never concatenated into the SQL.
   const clauses = [];
@@ -48,10 +56,6 @@ router.get('/', asyncHandler(async (req, res) => {
     clauses.push(`c.slug = $${params.length}`);
   }
   if (featured) clauses.push('p.featured_home = 1');
-  // "On sale" means an actual discount is set, not just any sale_price
-  // present — guards against a stale sale_price left over at or above the
-  // regular price still showing up as a deal.
-  if (sale) clauses.push('p.sale_price IS NOT NULL AND p.sale_price < p.price');
 
   const rows = await sql.query(
     `${SELECT_PRODUCTS}
@@ -60,11 +64,11 @@ router.get('/', asyncHandler(async (req, res) => {
      ORDER BY p.sort_order ASC, p.id ASC`,
     params
   );
-  res.json(rows);
+  res.json(rows.map(withoutPrices));
 }));
 
 router.post('/', requireAdmin, asyncHandler(async (req, res) => {
-  const { category_id, name, material = '', image_url = null, badge = null, price = null, sale_price = null, stock_count = 0, featured_home = 0, sort_order } = req.body || {};
+  const { category_id, name, material = '', image_url = null, badge = null, stock_count = 0, featured_home = 0, sort_order } = req.body || {};
   if (!category_id || !name || !String(name).trim()) return res.status(400).json({ error: 'category_id and name required' });
 
   // A clashing name gets a number appended ("Produkt i Ri 2") rather than
@@ -86,14 +90,14 @@ router.post('/', requireAdmin, asyncHandler(async (req, res) => {
   }
 
   const [row] = await sql`
-    INSERT INTO products (category_id, name, material, image_url, badge, price, sale_price, stock_count, featured_home, sort_order)
-    VALUES (${category_id}, ${uniqueName}, ${material}, ${image_url}, ${badge}, ${price}, ${sale_price}, ${stock_count}, ${featured_home ? 1 : 0}, ${order})
+    INSERT INTO products (category_id, name, material, image_url, badge, stock_count, featured_home, sort_order)
+    VALUES (${category_id}, ${uniqueName}, ${material}, ${image_url}, ${badge}, ${stock_count}, ${featured_home ? 1 : 0}, ${order})
     RETURNING *
   `;
-  res.status(201).json({ ...row, images: [] });
+  res.status(201).json({ ...withoutPrices(row), images: [] });
 }));
 
-const PRODUCT_FIELDS = ['category_id', 'name', 'material', 'image_url', 'badge', 'price', 'sale_price', 'stock_count', 'featured_home', 'sort_order'];
+const PRODUCT_FIELDS = ['category_id', 'name', 'material', 'image_url', 'badge', 'stock_count', 'featured_home', 'sort_order'];
 
 // Scalar subquery pulls the product's extra photos into the same query as
 // the UPDATE itself, so a save doesn't need a separate round trip afterward
@@ -123,7 +127,7 @@ router.put('/:id', requireAdmin, asyncHandler(async (req, res) => {
   if (presentFields.length === 0) {
     const [row] = await sql.query(`SELECT products.*, ${IMAGES_SUBQUERY} FROM products WHERE id = $1`, [req.params.id]);
     if (!row) return res.status(404).json({ error: 'Not found' });
-    return res.json(row);
+    return res.json(withoutPrices(row));
   }
 
   const setList = presentFields.map((f, i) => `${f} = $${i + 1}`).join(', ');
@@ -133,7 +137,7 @@ router.put('/:id', requireAdmin, asyncHandler(async (req, res) => {
     [...values, req.params.id]
   );
   if (!row) return res.status(404).json({ error: 'Not found' });
-  res.json(row);
+  res.json(withoutPrices(row));
 }));
 
 router.delete('/:id', requireAdmin, asyncHandler(async (req, res) => {
