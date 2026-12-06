@@ -146,7 +146,7 @@ it deploys. It only adds what's missing, so running it again is harmless.
 ## Copying test content to the deployment
 
 To make a deployment show exactly what a local test database shows (photos,
-rooms, products, prices, sale items, contact details, socials), copy the
+rooms, products, contact details, socials), copy the
 content across with `server/copy-content.mjs`:
 
 ```bash

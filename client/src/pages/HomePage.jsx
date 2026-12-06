@@ -21,7 +21,6 @@ export default function HomePage() {
   const { data: settings } = useApiGet('/site-settings', {});
   const { data: categories } = useApiGet('/categories', []);
   const { data: featured } = useApiGet('/products?featured=1', []);
-  const { data: saleProducts } = useApiGet('/products?sale=1', []);
   const { data: about } = useApiGet('/content/about', {});
   const heroRef = useRef(null);
   const factsRef = useRef(null);
@@ -31,7 +30,6 @@ export default function HomePage() {
   const contactRef = useRef(null);
 
   const headlineLines = (home.hero_headline || '').split('\n');
-  const showSale = settings.sale_section_enabled && saleProducts.length > 0;
   // New designs open with one piece shown wide (two columns) beside two
   // more, then rows of four; the count is trimmed so the grid closes neatly.
   const featuredLead = featured.length >= 3;
@@ -136,7 +134,7 @@ export default function HomePage() {
 
   // Products: headings rise, photos wipe open, details follow.
   useGSAP(() => {
-    if (!featured.length && !showSale) return;
+    if (!featured.length) return;
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       const q = gsap.utils.selector(productsRef);
@@ -146,7 +144,7 @@ export default function HomePage() {
       refreshTriggers();
     });
     return () => mm.revert();
-  }, { scope: productsRef, dependencies: [featured.length, showSale], revertOnUpdate: true });
+  }, { scope: productsRef, dependencies: [featured.length], revertOnUpdate: true });
 
   // Quote band: on desktop the band pins while its words light up in turn,
   // and the logo beside it comes forward; on phones it all plays as the band
@@ -292,19 +290,6 @@ export default function HomePage() {
             </div>
             <div className={`product-rail ${featuredLead ? 'is-featured' : ''}`}>
               {featuredShown.map((p) => (
-                <ProductCard key={p.id} product={p} to={`/rooms/${p.category_slug}?p=${p.id}`} showRoom />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {showSale && (
-          <section className="home-page__section home-sale-section" aria-labelledby="home-sale-title">
-            <div className="section-heading-row">
-              <h2 className="section-heading" id="home-sale-title">Në Zbritje</h2>
-            </div>
-            <div className="product-rail" style={{ '--cols': Math.min(saleProducts.length, 4) }}>
-              {saleProducts.map((p) => (
                 <ProductCard key={p.id} product={p} to={`/rooms/${p.category_slug}?p=${p.id}`} showRoom />
               ))}
             </div>

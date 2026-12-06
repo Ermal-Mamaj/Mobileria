@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { useUnsavedChanges } from '../UnsavedChangesContext.jsx';
 import { useConfirm } from '../useConfirm.jsx';
-import { catalogPrice, formatMoney, saleNumber, searchKey } from '../salesUtils.js';
+import { formatMoney, saleNumber, searchKey } from '../salesUtils.js';
 
 let lineKey = 0;
 function newLine(overrides = {}) {
@@ -78,7 +78,7 @@ function ProductPicker({ value, products, onPick, onType }) {
             >
               <span className="sale-picker__name">{p.name}</span>
               <span className="sale-picker__meta">
-                {p.category_name} · {formatMoney(catalogPrice(p))} · {p.stock_count > 0 ? `${p.stock_count} në stok` : 'pa stok'}
+                {p.category_name} · {p.stock_count > 0 ? `${p.stock_count} në stok` : 'pa stok'}
               </span>
             </li>
           ))}
@@ -169,7 +169,6 @@ export default function SaleFormSection() {
     updateLine(line.key, {
       product_id: product.id,
       product_name: product.name,
-      unit_price: String(catalogPrice(product)),
       from_stock: available(product.id) >= (Number(line.quantity) || 1),
     });
   }
@@ -184,7 +183,7 @@ export default function SaleFormSection() {
       updateLine(line.key, { product_name: value });
       return;
     }
-    // Not a catalog name: a custom piece. Keep whatever price was typed.
+    // Not a catalog name: a custom piece.
     updateLine(line.key, { product_name: value, product_id: null, from_stock: false });
   }
 
@@ -283,7 +282,6 @@ export default function SaleFormSection() {
         <h3 className="settings-group__title">Produktet</h3>
         {lines.map((line, i) => {
           const product = line.product_id ? productsById.get(line.product_id) : null;
-          const catalog = product ? catalogPrice(product) : null;
           const short = line.from_stock && line.product_id && requestedFromStock(line.product_id) > available(line.product_id);
           return (
             <div className="sale-line" key={line.key}>
@@ -328,14 +326,6 @@ export default function SaleFormSection() {
                   <label className="admin-field__label">Çmimi për copë (€)</label>
                   <div className="sale-line__price">
                     <input type="number" min="0" step="0.01" value={line.unit_price} onChange={(e) => updateLine(line.key, { unit_price: e.target.value })} />
-                    {catalog !== null && Number(line.unit_price) !== catalog && (
-                      <button
-                        type="button"
-                        className="sale-line__reset"
-                        title={`Kthe çmimin e katalogut (${formatMoney(catalog)})`}
-                        onClick={() => updateLine(line.key, { unit_price: String(catalog) })}
-                      >↺</button>
-                    )}
                   </div>
                 </div>
                 <div className="admin-field">

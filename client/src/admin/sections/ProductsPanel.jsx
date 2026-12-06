@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../../lib/api.js';
-import { formatPrice, isOnSale, discountPercent } from '../../lib/price.js';
 import { useConfirm } from '../useConfirm.jsx';
 import ImageUploadField from '../ImageUploadField.jsx';
 import BulkImageUploadField from '../BulkImageUploadField.jsx';
@@ -24,10 +23,7 @@ function ProductCard({ product: p, highlight, canReorder, isFirst, isLast, onUpd
   function blur(field) {
     const value = local[field];
     if (value === p[field]) return;
-    // For numeric fields, send null instead of empty string
-    const patch = ['price', 'sale_price'].includes(field)
-      ? { [field]: value === '' || value === null ? null : value }
-      : { [field]: value };
+    const patch = { [field]: value };
     // A rejected save (e.g. a name another product already uses) shows the
     // reason and puts the field back to its saved value.
     Promise.resolve(onUpdate(p.id, patch))
@@ -38,8 +34,6 @@ function ProductCard({ product: p, highlight, canReorder, isFirst, isLast, onUpd
       });
   }
 
-  const sale = isOnSale(p);
-  const pct = discountPercent(p);
   const stockClass = p.stock_count <= 0
     ? 'prod-stock--zero'
     : p.stock_count <= 3
@@ -73,19 +67,6 @@ function ProductCard({ product: p, highlight, canReorder, isFirst, isLast, onUpd
             >
               {p.stock_count <= 0 ? 'Pa stok' : `${p.stock_count} copë`}
             </button>
-          </div>
-          <div className="prod-card__meta">
-            {formatPrice(p.price) && (
-              <span className="prod-card__price">
-                {sale ? (
-                  <>
-                    <s>{formatPrice(p.price)}</s>{' '}
-                    <strong>{formatPrice(p.sale_price)}</strong>{' '}
-                    <span className="prod-card__discount">-{pct}%</span>
-                  </>
-                ) : formatPrice(p.price)}
-              </span>
-            )}
           </div>
         </div>
       </div>
@@ -142,16 +123,6 @@ function ProductCard({ product: p, highlight, canReorder, isFirst, isLast, onUpd
           </div>
 
           <div className="admin-field-row">
-            <div className="admin-field">
-              <label className="admin-field__label">Çmimi (€)</label>
-              <input type="number" min="0" step="0.01" value={local.price ?? ''} placeholder="p.sh. 450"
-                onChange={(e) => setField('price', e.target.value)} onBlur={() => blur('price')} />
-            </div>
-            <div className="admin-field">
-              <label className="admin-field__label">Zbritja (€)</label>
-              <input type="number" min="0" step="0.01" value={local.sale_price ?? ''} placeholder="bosh = pa zbritje"
-                onChange={(e) => setField('sale_price', e.target.value)} onBlur={() => blur('sale_price')} />
-            </div>
             <div className="admin-field">
               <label className="admin-field__label">Stoku (copë)</label>
               <input type="number" min="0" step="1" value={local.stock_count ?? 0}
@@ -283,7 +254,6 @@ export default function ProductsPanel({ category, showTopAddButton = false }) {
     { key: 'in-stock', label: 'Në Stok', test: (p) => p.stock_count > 3 },
     { key: 'low', label: 'Stok i Ulët', test: (p) => p.stock_count > 0 && p.stock_count <= 3 },
     { key: 'out', label: 'Pa Stok', test: (p) => p.stock_count <= 0 },
-    { key: 'sale', label: 'Në Zbritje', test: (p) => isOnSale(p) },
   ];
 
   const activeFilter = STOCK_FILTERS.find((f) => f.key === stockFilter) || STOCK_FILTERS[0];
@@ -304,7 +274,7 @@ export default function ProductsPanel({ category, showTopAddButton = false }) {
     <div className="admin-products-panel">
       <div className="prod-header-row">
         <div className="prod-summary">
-          {products.length} produkte · {products.filter((p) => p.stock_count > 0).length} në stok · {products.filter((p) => isOnSale(p)).length} në zbritje
+          {products.length} produkte · {products.filter((p) => p.stock_count > 0).length} në stok
         </div>
         {showTopAddButton && (
           <button type="button" className="prod-add-btn prod-add-btn--top" onClick={addProduct}>+ Shto Produkt</button>

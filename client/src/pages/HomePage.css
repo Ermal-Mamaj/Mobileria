@@ -257,10 +257,6 @@
   padding: var(--section-y) var(--gutter) 0;
 }
 
-.home-sale-section .section-heading {
-  color: var(--clay);
-}
-
 /* ── Rooms gallery: arches on black. Phones and tablets swipe; from desktop
    the section holds still while the row slides sideways with the scroll. ── */
 .home-gallery {
@@ -372,7 +368,7 @@
   }
 }
 
-/* ── New designs and sale: a warm latte band between the black gallery and
+/* ── New designs: a warm latte band between the black gallery and
    the black quote, so the products sit on colour, not blank paper. ──── */
 .home-products {
   padding-bottom: var(--section-y);

@@ -95,7 +95,7 @@ async function run() {
   if (homeCount === 0) {
     await sql`
       INSERT INTO home_content (id, hero_eyebrow, hero_headline, hero_cta, quote_text, quote_label, contact_heading, contact_intro)
-      VALUES (1, ${'MOBILIE PËR ÇDO DHOMË'}, ${'Shtëpia e bukur\nnis nga mobilia.'}, ${'Shiko ambientet'}, ${'Një shtëpi e bukur ndërtohet dhomë pas dhome, me mobilie që i zgjidhni me kujdes.'}, ${'BELLA CASA'}, ${'Na tregoni për shtëpinë tuaj.'}, ${'Na shkruani për cilën dhomë është dhe çfarë kërkoni. Ju kthejmë përgjigje me ide dhe çmime.'})
+      VALUES (1, ${'MOBILIE PËR ÇDO DHOMË'}, ${'Shtëpia e bukur\nnis nga mobilia.'}, ${'Shiko ambientet'}, ${'Një shtëpi e bukur ndërtohet dhomë pas dhome, me mobilie që i zgjidhni me kujdes.'}, ${'BELLA CASA'}, ${'Na tregoni për shtëpinë tuaj.'}, ${'Na shkruani për cilën dhomë është dhe çfarë kërkoni. Ju kthejmë përgjigje me ide dhe sugjerime.'})
     `;
     console.log('Seeded home content');
   }

@@ -19,7 +19,7 @@
   --border: #E2D8C8;
   --hairline: rgba(26, 23, 20, 0.14);
   --cream: #F1E9DB;         /* light text on black and on the wall tones */
-  --clay: #A4472E;          /* sale price only */
+  --clay: #A4472E;          /* accent */
 
   /* Each room is painted its own wall colour (see lib/brand.js ROOM_TONES).
      All of them carry --cream text at AA or better. */

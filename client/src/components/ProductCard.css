@@ -48,11 +48,6 @@
   text-transform: uppercase;
 }
 
-.product-card__badge.is-sale {
-  background: var(--clay);
-  color: #FFF;
-}
-
 .product-card__count {
   position: absolute;
   right: 12px;
@@ -102,10 +97,6 @@
   color: var(--muted);
 }
 
-.product-card__price {
-  margin-top: 6px;
-}
-
 .product-card:focus-visible {
   outline: none;
 }
@@ -132,8 +123,4 @@
 .band-latte .product-card__badge {
   background: var(--navy);
   color: var(--cream);
-}
-
-.band-latte .product-card__badge.is-sale {
-  background: var(--clay);
 }

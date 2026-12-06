@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Bella Casa",
   "short_name": "Bella Casa",
-  "description": "Mobilie për çdo dhomë të shtëpisë. Shfletoni sipas ambientit, me çmime, dhe na kontaktoni.",
+  "description": "Mobilie për çdo dhomë të shtëpisë. Shfletoni sipas ambientit dhe na kontaktoni.",
   "lang": "sq",
   "dir": "ltr",
   "start_url": "/?source=pwa",

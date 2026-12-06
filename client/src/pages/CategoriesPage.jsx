@@ -34,7 +34,7 @@ export default function CategoriesPage() {
       <NavHeader />
       <PageBanner
         title="Ambientet"
-        text="Shfletoni mobiliet sipas ambientit — çdo dhomë e shtëpisë, me foto, materiale dhe çmime."
+        text="Shfletoni mobiliet sipas ambientit — çdo dhomë e shtëpisë, me foto dhe materiale."
         image={bannerImage}
       />
       <section className="band-latte rooms-band" ref={ref} aria-label="Ambientet">

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { api } from '../../lib/api.js';
-import { formatPrice, isOnSale } from '../../lib/price.js';
 
 function StatCard({ icon, label, value, color = 'var(--navy)', sub }) {
   return (
@@ -40,7 +39,7 @@ function LowStockRow({ item }) {
   );
 }
 
-// Lower-case and strip accents, so "cmim" finds "çmim" and "kuzhine" finds "kuzhinë".
+// Lower-case and strip accents, so "lekure" finds "Lëkurë" and "kuzhine" finds "Kuzhinë".
 function normalize(text) {
   return String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -115,7 +114,6 @@ function ProductSearch() {
         <>
           <ul className="dash-search__results">
             {results.map((p) => {
-              const sale = isOnSale(p);
               const stockClass = p.stock_count <= 0 ? 'dash-stock--zero' : p.stock_count <= 3 ? 'dash-stock--low' : 'dash-stock--ok';
               return (
                 <li key={p.id}>
@@ -125,10 +123,7 @@ function ProductSearch() {
                     </div>
                     <div className="dash-stock-row__info">
                       <span className="dash-stock-row__name">{p.name || 'Produkt i Ri'}</span>
-                      <span className="dash-stock-row__cat">
-                        {p.category_name}
-                        {formatPrice(sale ? p.sale_price : p.price) && ` · ${formatPrice(sale ? p.sale_price : p.price)}`}
-                      </span>
+                      <span className="dash-stock-row__cat">{p.category_name}</span>
                     </div>
                     <span className={`dash-stock-badge ${stockClass}`}>
                       {p.stock_count <= 0 ? 'Pa stok' : `${p.stock_count} copë`}
@@ -171,9 +166,9 @@ export default function DashboardSection() {
           color="#1C130F"
         />
         <StatCard
-          icon="tag"
-          label="Në Zbritje"
-          value={stats.on_sale}
+          icon="grid"
+          label="Koleksione"
+          value={stats.total_categories}
           color="#7D5C34"
         />
         <StatCard

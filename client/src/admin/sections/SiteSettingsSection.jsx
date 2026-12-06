@@ -95,18 +95,6 @@ export default function SiteSettingsSection() {
       <FieldGroup title="Vendndodhjet" fields={LOCATION_FIELDS} form={form} onChange={set} />
       <FieldGroup title="Rrjetet Sociale" fields={SOCIAL_FIELDS} form={form} onChange={set} />
       <FieldGroup title="Të dhënat për faturë" fields={INVOICE_FIELDS} form={form} onChange={set} />
-
-      <div className="settings-group">
-        <h3 className="settings-group__title">Ballina</h3>
-        <label className="admin-checkbox">
-          <input
-            type="checkbox"
-            checked={!!form.sale_section_enabled}
-            onChange={(e) => set('sale_section_enabled', e.target.checked)}
-          />
-          Aktivizo Seksionin "Në Zbritje" në Ballinë
-        </label>
-      </div>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 # Bella Casa — Furniture Showroom
 
 The website and CMS for Bella Casa, a furniture showroom: browse furniture by room,
-see prices and photos, and contact the showroom. This is a **catalog, not a store**:
-there is no cart or online checkout, by design. Sales are recorded by staff in the
+see photos and materials, and contact the showroom. This is a **catalog, not a store**:
+there is no cart, no online checkout and **no prices shown anywhere on the site**, by design. Sales are recorded by staff in the
 CMS (Shitjet), which also prints the invoice (Fatura).
 
 The whole site — every photo, product, category/room page, and piece of copy — is
