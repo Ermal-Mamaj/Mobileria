@@ -15,7 +15,7 @@ export default function RoomArch({ category, index, className = '' }) {
       <div className="room-arch__frame">
         <span className="room-arch__line" aria-hidden="true" />
         <div className="room-arch__photo">
-          <ImageSlot src={category.hero_image_url} placeholder="Foto" alt="" />
+          <ImageSlot src={category.hero_image_url} placeholder="Foto" alt="" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 50vw, 33vw" />
         </div>
       </div>
       <div className="room-arch__caption">

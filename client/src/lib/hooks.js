@@ -12,7 +12,11 @@ const inFlight = new Map();
 
 function getShared(path) {
   if (inFlight.has(path)) return inFlight.get(path);
-  const promise = api.get(path).finally(() => inFlight.delete(path));
+  // index.html starts the first screen's requests before this script has even
+  // downloaded (window.__bcPrefetch). Use that answer once; if it failed, ask again.
+  const early = window.__bcPrefetch?.[path];
+  if (early) delete window.__bcPrefetch[path];
+  const promise = (early ? early.catch(() => api.get(path)) : api.get(path)).finally(() => inFlight.delete(path));
   inFlight.set(path, promise);
   return promise;
 }

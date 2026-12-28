@@ -204,7 +204,7 @@ export default function RoomPage() {
 
             <div className="room-modal__gallery">
               <div className="room-modal__image">
-                <ImageSlot key={photos[index]} src={photos[index]} placeholder="Foto" alt={selected.name} dark priority />
+                <ImageSlot key={photos[index]} src={photos[index]} placeholder="Foto" alt={selected.name} dark priority sizes="(max-width: 760px) 100vw, 50vw" />
 
                 {photos.length > 1 && (
                   <>
