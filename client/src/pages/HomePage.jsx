@@ -312,7 +312,7 @@ export default function HomePage() {
 
       <section id="contactForm" className="home-contact-band" ref={contactRef} aria-labelledby="home-contact-title">
         <div className="home-contact-band__media" aria-hidden="true">
-          <ImageSlot src={about.hero_image_url || home.hero_image_url} placeholder="Foto" alt="" dark />
+          <ImageSlot src={about.hero_image_url || home.hero_image_url} placeholder="Foto" alt="" dark sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
         <div className="home-page__section home-contact">
           <div className="home-contact__intro">

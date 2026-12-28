@@ -6,6 +6,31 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" as="image" href="/brand/logo-full.webp" type="image/webp" />
+    <!-- The current test photos come from CB2's image server; open the connection early.
+         Remove these two lines once the real photos (Vercel Blob) replace them. -->
+    <link rel="preconnect" href="https://cb2.scene7.com" crossorigin />
+    <link rel="preconnect" href="https://images.cb2.com" crossorigin />
+    <script>
+      // Start the first screen's content requests right away, instead of waiting
+      // for the app's JavaScript to download and run. lib/hooks.js picks them up.
+      (function () {
+        var path = location.pathname;
+        if (path.indexOf('/bellacasa-cms') === 0 || !window.fetch) return;
+        var want = ['/site-settings', '/categories'];
+        if (path === '/') want.push('/content/home', '/content/about', '/products?featured=1');
+        var room = path.match(/^\/rooms\/([^/]+)\/?$/);
+        if (room) want.push('/categories/' + room[1], '/products?category=' + room[1]);
+        if (path === '/about') want.push('/content/about');
+        var p = (window.__bcPrefetch = {});
+        want.forEach(function (k) {
+          p[k] = fetch('/api' + k, { credentials: 'include' }).then(function (r) {
+            if (!r.ok) throw new Error(String(r.status));
+            return r.json();
+          });
+          p[k].catch(function () {});
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#232A20" />
     <meta name="mobile-web-app-capable" content="yes" />

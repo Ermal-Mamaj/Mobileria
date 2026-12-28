@@ -11,7 +11,7 @@ export default function ProductCard({ product, to, onOpen, showRoom = false, pho
   const body = (
     <>
       <div className="product-card__image">
-        <ImageSlot src={product.image_url} placeholder="Foto" alt={product.name} />
+        <ImageSlot src={product.image_url} placeholder="Foto" alt={product.name} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw" />
         {badge && <span className="product-card__badge">{badge}</span>}
         {photoCount > 1 && (
           <span className="product-card__count">

@@ -12,7 +12,7 @@ export default function RoomCard({ category, index }) {
   return (
     <Link to={`/rooms/${category.slug}`} className={`room-card tone-${roomTone(index)}`}>
       <div className="room-card__media">
-        <ImageSlot src={category.hero_image_url} placeholder="Foto" alt="" dark />
+        <ImageSlot src={category.hero_image_url} placeholder="Foto" alt="" dark sizes="(max-width: 640px) 92vw, (max-width: 1100px) 50vw, 33vw" />
       </div>
       <div className="room-card__body">
         <h3 className="room-card__name">{category.name}</h3>

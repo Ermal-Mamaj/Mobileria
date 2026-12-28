@@ -2,7 +2,21 @@
   "buildCommand": "npm run migrate -w server && npm run seed -w server && npm run build -w client",
   "outputDirectory": "client/dist",
   "installCommand": "npm install",
+  "images": {
+    "sizes": [480, 828, 1200, 1920],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [{ "protocol": "https", "hostname": "*.public.blob.vercel-storage.com" }]
+  },
   "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(brand|icons)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    },
     {
       "source": "/sw.js",
       "headers": [
